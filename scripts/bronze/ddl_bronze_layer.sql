@@ -72,7 +72,7 @@ CREATE TABLE bronze.erp_loc_a101
 
 IF OBJECT_ID('bronze.erp_px_cat_g1v2','U') is not null
 	DROP TABLE bronze.erp_px_cat_g1v2 ;
-CREATE TABLE bronze.erp_px_cat_g1v2 
+CREATE TABLE bronze.erp_px_cat_g1v2
 (
 	id VARCHAR(50),
 	cat VARCHAR(50),
