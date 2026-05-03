@@ -66,26 +66,35 @@ This project demonstrates the full lifecycle of a Data Warehouse — from raw da
 
 ```
 data-warehouse-project/
-│
+├── docs/
+│   ├── architecture_medallion Layers.drawio.png
+│   ├── data_catalog.md
+│   ├── data_flow.drawio.png
+│   ├── data_integration.drawio.png
+│   ├── data_model.drawio.png
+│   └── name conventions.md
 ├── datasets/
 │   ├── source_crm/
-│   │   ├── cust_info.csv        # Customer master data
-│   │   ├── prd_info.csv         # Product catalog 
-│   │   └── sales_details.csv    # Sales transactions
-│   │
+│   │   ├── cust_info.csv
+│   │   ├── prd_info.csv
+│   │   └── sales_details.csv
 │   └── source_erp/
-│       ├── CUST_AZ12.csv        # Customer demographics & gender
-│       ├── LOC_A101.csv         # Customer location/country
-│       └── PX_CAT_G1V2.csv      # Product category hierarchy
-│
+│       ├── CUST_AZ12.csv
+│       ├── LOC_A101.csv
+│       └── PX_CAT_G1V2.csv
 ├── scripts/
-│   ├── 01_init_database.sql     # Create DataWarehouse DB + 3 schemas
-│   ├── 02_bronze_ddl.sql        # Create Bronze tables
-│   ├── 03_bronze_load.sql       # SP: bronze.load_bronze
-│   ├── 04_silver_ddl.sql        # Create Silver tables
-│   ├── 05_silver_load.sql       # SP: silver.load_silver
-│   └── 06_gold_views.sql        # Views: dim_customers, dim_products, fact_sales
-│
+│   ├── bronze/
+│   │   ├── ddl_bronze_layer.sql
+│   │   └── proc_load_bronze.sql
+│   ├── silver/
+│   │   └── proc_load_silver.sql
+│   ├── gold/
+│   │   └── views_gold_layer.sql
+│   └── init_database.sql
+├── tests/
+│   ├── quality_checks_silver.sql
+│   └── quality_checks_gold.sql
+├── LICENSE
 └── README.md
 ```
 
@@ -140,9 +149,11 @@ SELECT * FROM gold.fact_sales;
 
 ---
 
-## 👤 Author
+## 👤 About me
+Let's stay in touch! Feel free to connect with me on the following platforms:
 
-**Pham Huu** — Personal Data Engineering Project
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nguy%E1%BB%85n-h%E1%BB%AFu-ph%C3%BAc-99a634404/)
+[![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/nguyen.phuc.756113)
 
 ---
 
