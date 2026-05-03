@@ -123,13 +123,12 @@ BEGIN
 			CAST(sls_ship_dt as date) AS sls_ship_dt,
 			CAST(sls_due_dt AS DATE) as sls_due_dt,
 			CASE 
-				WHEN sls_sales is null or sls_sales<=0 THEN sls_quantity*sls_price
+				WHEN sls_price is not null Then ABS(sls_quantity*sls_price)
 				ELSE sls_sales
-			END as sls_sales,
+			END	as sls_sales,
 			sls_quantity,
 			CASE 
-				WHEN sls_price is null THEN sls_sales/sls_quantity
-				WHEN sls_price <0 THEN abs(sls_price)
+				WHEN sls_price is null or sls_price<0 THEN abs(sls_sales/sls_quantity)
 				ELSE sls_price
 			END	AS sls_price
 		INTO silver.crm_sales_details
